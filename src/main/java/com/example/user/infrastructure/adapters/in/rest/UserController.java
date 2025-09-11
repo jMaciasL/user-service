@@ -23,23 +23,23 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<UserDTO> create(@Valid @RequestBody UserDTO dto) {
-        User domain = new User(null, dto.getName(), dto.getEmail());
+        User domain = new User(null, dto.getUsername(), dto.getPassword(), dto.getRole());
         User saved = userService.createUser(domain);
-        UserDTO out = new UserDTO(saved.getId(), saved.getName(), saved.getEmail());
+        UserDTO out = new UserDTO(saved.getId(), saved.getUsername(), saved.getPassword(), saved.getRole());
         return ResponseEntity.created(URI.create("/users/" + out.getId())).body(out);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDTO> getById(@PathVariable Long id) {
         return userService.getUserById(id)
-                .map(u -> ResponseEntity.ok(new UserDTO(u.getId(), u.getName(), u.getEmail())))
+                .map(u -> ResponseEntity.ok(new UserDTO(u.getId(), u.getUsername(), u.getPassword(), u.getRole())))
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping
     public List<UserDTO> getAll() {
         return userService.getAllUsers().stream()
-                .map(u -> new UserDTO(u.getId(), u.getName(), u.getEmail()))
+                .map(u -> new UserDTO(u.getId(), u.getUsername(), u.getPassword(), u.getRole()))
                 .collect(Collectors.toList());
     }
 }

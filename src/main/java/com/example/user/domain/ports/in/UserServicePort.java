@@ -9,4 +9,5 @@ public interface UserServicePort {
     User createUser(User user);
     Optional<User> getUserById(Long id);
     List<User> getAllUsers();
+    Optional<User> getUserByUsername(String username);
 }

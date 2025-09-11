@@ -9,4 +9,5 @@ public interface UserRepositoryPort {
     User save(User user);
     Optional<User> findById(Long id);
     List<User> findAll();
+    Optional<User> findByUsername(String username);
 }

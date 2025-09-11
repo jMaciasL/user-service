@@ -1,36 +1,26 @@
 package com.example.user.domain.model;
 
-import java.util.Objects;
+import jakarta.persistence.*;
+import lombok.*;
 
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
-    private String email;
 
-    public User() {}
-    public User(Long id, String name, String email) {
-        this.id = id; this.name = name; this.email = email;
-    }
+    @Column(unique = true, nullable = false)
+    private String username;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof User)) return false;
-        User u = (User) o;
-        return Objects.equals(id, u.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
-    }
+    @Column(nullable = false)
+    private String password;
+    
+    @Column(nullable = false)
+    private String role;
 }

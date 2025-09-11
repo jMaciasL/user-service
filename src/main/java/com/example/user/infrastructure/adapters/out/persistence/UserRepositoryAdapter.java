@@ -35,10 +35,15 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
     }
 
     private User toDomain(JpaUserEntity e) {
-        return new User(e.getId(), e.getName(), e.getEmail());
+        return new User(e.getId(), e.getUsername(), e.getPassword(), e.getRole());
     }
 
     private JpaUserEntity toEntity(User u) {
-        return new JpaUserEntity(u.getId(), u.getName(), u.getEmail());
+        return new JpaUserEntity(u.getId(), u.getUsername(), u.getPassword(), u.getRole());
+    }
+
+    @Override
+    public Optional<User> findByUsername(String username) {
+        return jpaRepository.findByUsername(username).map(this::toDomain);
     }
 }

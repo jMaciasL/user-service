@@ -25,8 +25,8 @@ class UserServiceImplTest {
 
     @Test
     void createAndFind() {
-        User u = new User(null, "Alice", "alice@example.com");
-        User saved = new User(1L, "Alice", "alice@example.com");
+        User u = new User(null, "Alice", "asdadsa", "admin");
+        User saved = new User(1L, "Alice", "asdadsa", "admin");
 
         when(repository.save(any(User.class))).thenReturn(saved);
         when(repository.findById(1L)).thenReturn(Optional.of(saved));
@@ -34,7 +34,7 @@ class UserServiceImplTest {
 
         User result = service.createUser(u);
         assertNotNull(result.getId());
-        assertEquals("Alice", result.getName());
+        assertEquals("Alice", result.getUsername());
 
         Optional<User> byId = service.getUserById(1L);
         assertTrue(byId.isPresent());

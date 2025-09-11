@@ -31,4 +31,9 @@ public class UserServiceImpl implements UserServicePort {
     public List<User> getAllUsers() {
         return repository.findAll();
     }
+
+    @Override
+    public Optional<User> getUserByUsername(String username) {
+        return repository.findByUsername(username);
+    }
 }
